@@ -2,8 +2,8 @@ import CoreImage.CIFilterBuiltins
 import PassKit
 import SwiftUI
 
-/// Native sharing: the card's QR code full-size (screen brightened for scanning), the share sheet,
-/// Apple Wallet and NFC tags.
+/// Native sharing: the card's QR code full-size (screen brightened for scanning), the share sheet and
+/// Apple Wallet.
 struct ShareCardView: View {
     @EnvironmentObject var model: AppModel
     @State private var savedBrightness: CGFloat?
@@ -38,12 +38,6 @@ struct ShareCardView: View {
                             AddToWalletButton(passURL: model.url("/api/cards/\(entry.id)/wallet/apple.pkpass"))
                                 .frame(height: 52)
                                 .id(entry.id)
-                        }
-                        if NFCWriter.isAvailable {
-                            Button { NFCWriter.shared.write(link) } label: {
-                                Label("Write to an NFC tag", systemImage: "wave.3.right")
-                            }
-                            .buttonStyle(PrimaryButtonStyle(light: true))
                         }
                         Text("Anyone can scan the code with their phone camera to open your card and save your contact. No app needed.")
                             .font(.footnote)

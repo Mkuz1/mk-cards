@@ -10,7 +10,6 @@ The app is native SwiftUI around the MK Cards pages, built to pass App Review's 
 | Tab bar: Cards, Share, Scan, Contacts, Account | SwiftUI TabView |
 | Share screen: full-size QR (screen brightened), share sheet, copy link | SwiftUI, Core Image |
 | Add to Apple Wallet | PassKit |
-| Write the card's link to NFC tags | Core NFC |
 | Business-card scanner with edge detection, on-device text and QR reading | VisionKit, Vision |
 | Live badge QR scanner | VisionKit DataScanner |
 | Save contacts to iPhone Contacts | ContactsUI |
@@ -18,9 +17,9 @@ The app is native SwiftUI around the MK Cards pages, built to pass App Review's 
 
 ## One-time setup (Apple Developer portal)
 
-1. **Identifiers › App IDs › `app.mkcards`** (create it if missing): turn on **Sign In with Apple** and **NFC Tag Reading**.
+1. **Identifiers › App IDs › `app.mkcards`** (create it if missing): turn on **Sign In with Apple**. (NFC tag writing was removed from iOS on 2026-12-05 after App Review asked for an NFC demo video; Android keeps it.)
 2. In Xcode: open the project (`xcodegen generate && open MKCards.xcodeproj`), choose your team under Signing & Capabilities.
-   The entitlements file already asks for both capabilities.
+   The entitlements file already asks for it.
 3. **App Store Connect › My Apps › +**: bundle ID `app.mkcards`, name "MK Cards", primary category Business.
 4. Product › Archive › Distribute App › App Store Connect.
 
@@ -40,7 +39,7 @@ The app is native SwiftUI around the MK Cards pages, built to pass App Review's 
 ## Review notes to paste
 
 > MK Cards creates digital business cards. Use the demo account below. Native features: Share tab (QR code, Apple
-> Wallet pass, NFC tag writing), Scan tab (VisionKit document camera reads business cards on the device; live QR
+> Wallet pass), Scan tab (VisionKit document camera reads business cards on the device; live QR
 > scanner reads event badges), Contacts saved to the iPhone address book, Sign in with Apple.
 
 ## Screenshots

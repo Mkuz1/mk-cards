@@ -26,7 +26,7 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         INFOPLIST_FILE: MKCards/Info.plist
         GENERATE_INFOPLIST_FILE: NO
-        # Sign in with Apple and NFC tag writing. Turn both on for the App ID in the Apple Developer portal.
+        # Sign in with Apple. Turn it on for the App ID in the Apple Developer portal. (NFC tag writing was removed from iOS on 2026-12-05.)
         CODE_SIGN_ENTITLEMENTS: MKCards/MKCards.entitlements
         # The address of the MK Cards site this app shows.
         MK_SITE_URL: https://mkcards.pages.dev

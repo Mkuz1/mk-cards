@@ -24,7 +24,7 @@ struct WelcomeView: View {
                     .foregroundStyle(.white)
                     .padding(.top, 22)
                 Rectangle().fill(Theme.softGold).frame(width: 46, height: 2).padding(.vertical, 14)
-                Text("Your business card, always with you.\nShare it with a QR code, a link, NFC or Apple Wallet.")
+                Text("Your business card, always with you.\nShare it with a QR code, a link or Apple Wallet.")
                     .font(.system(size: 16))
                     .multilineTextAlignment(.center)
                     .foregroundStyle(.white.opacity(0.8))
