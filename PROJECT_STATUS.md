@@ -1,6 +1,6 @@
 # MK Cards: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-11-27._
+_Source of truth for this app's claude.ai chat. As of 2026-12-06._
 
 Digital business cards: register, make a card at `mkcards.pages.dev/username`, share by link or QR, save contacts and send yours back.
 
@@ -13,7 +13,8 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 | Downloads | GitHub release **v2.1.1** in this repo (2026-11-26): `MK-Cards-2.1.1-android.apk` (signed with `~/keys/mk-cards-play-upload.jks`, not the older MKCARDS key) and unsigned `MK-Cards-2.1.1-iphone.ipa` |
 | Website / app | **https://mkcards.pages.dev** (Pages proxy) in front of Worker `mkcards` (https://mkcards.mk-uz02.workers.dev); data in a Durable Object |
 | Deploy | `worker.yml` auto-deploys `web/` on push to main (Workers token, set 2026-11-26) |
-| App Store / Play | Not live |
+| App Store | iPhone **1.1.0 (build 107)** waiting for review (resubmitted 2026-12-05 with the NFC demo video in the review notes; the 2.1.1 version number applies to the next build) |
+| Google Play | Closed testing done (bundle **2.1.1**, code 11). Production access: answers drafted in `docs/store/google-play/production-access.md`, to be submitted by Mohamad in Play Console |
 
 ## Rules specific to this app
 
@@ -22,10 +23,14 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 ## Recent changes
 
+- 2026-12-06: Google Play closed test completed; production-access answers and release steps drafted (`docs/store/google-play/production-access.md`).
+- 2026-12-05: App Store asked (Guideline 2.1) for an NFC demo video of 1.1.0 on a physical iPhone; video link added to the review notes, reply sent, resubmitted.
 - 2026-11-26: Worker auto-deploy (PR #2); koussa.net invite (PR #1); SEO (PR #3); landing page shows Android and iPhone downloads, iOS version 2.1.1 to match Android (PR #4); web 2.7.1 (PR #5); 2.7.0 redesigned landing page and styling.
 
 ## Open items
 
+- **Google Play production:** Mohamad to fill the `[fill in]` parts (tester numbers and feedback) and apply in Play Console; after approval, release 2.1.1 (code 11) to production.
+- **App Store:** waiting for Apple's review of 1.1.0.
 - **Requested 2026-11-26, in progress:** make the iPhone/iPad app match the Android app 100% (interface and features), and add in-app update notices on Android and iOS when a new GitHub release is published.
 
 ## Rules for every MK app (decided in the MK APPS project)
@@ -39,4 +44,4 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 - **Mohamad merges pull requests himself** (Claude Code's auto mode on the Mac blocks `gh pr merge`).
 
 ---
-_Last updated 2026-11-27. Update this file with every change to the app._
+_Last updated 2026-12-06. Update this file with every change to the app._
