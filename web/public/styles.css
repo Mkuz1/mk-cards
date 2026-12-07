@@ -793,6 +793,11 @@ body.landing #app { max-width: none; padding: 0; }
 .lp-more strong { display: block; font-size: 17px; line-height: 24px; }
 .lp-more span span { display: block; margin-top: 2px; color: var(--ink-2); font-size: 14px; line-height: 20px; }
 .lp-more .go { flex: none; font-weight: 600; font-size: 14px; line-height: 20px; white-space: nowrap; color: var(--accent); }
+.lp-follow { width: min(var(--lp-max), calc(100% - 32px)); margin: -32px auto 48px; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; color: var(--ink-2); font-size: 14px; line-height: 20px; font-weight: 600; }
+.lp-follow ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.lp-follow a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--hairline); color: var(--ink); transition: border-color 300ms var(--ease), transform 300ms var(--ease); }
+.lp-follow a:hover { border-color: var(--ink-2); transform: translateY(-1px); }
+.lp-follow svg { display: block; width: 18px; height: 18px; }
 .lp-footer { width: min(var(--lp-max), calc(100% - 32px)); margin: 0 auto; padding: 32px 0 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; border-top: 1px solid var(--hairline); color: var(--ink-2); }
 .lp-footer .brand { font-size: 16px; line-height: 24px; color: var(--ink); gap: 8px; }
 .lp-footer nav { display: flex; gap: 24px; flex: 1; }
