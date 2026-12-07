@@ -8,7 +8,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 | | |
 |---|---|
-| Versions | Web app **2.7.1**; Android **2.1.1**; iPhone **2.1.1** |
+| Versions | Web app **2.7.2**; Android **2.1.1**; iPhone **2.1.1** |
 | Platforms | Web, Android (`com.mkcards.mk`), iPhone (`app.mkcards`) |
 | Downloads | GitHub release **v2.1.1** in this repo (2026-11-26): `MK-Cards-2.1.1-android.apk` (signed with `~/keys/mk-cards-play-upload.jks`, not the older MKCARDS key) and unsigned `MK-Cards-2.1.1-iphone.ipa` |
 | Website / app | **https://mkcards.pages.dev** (Pages proxy) in front of Worker `mkcards` (https://mkcards.mk-uz02.workers.dev); data in a Durable Object |
@@ -24,6 +24,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 ## Recent changes
 
 - 2026-12-07: Google Play: the production access application was rejected ("requires more testing"). Keep the closed test running with 12+ active testers for 14 more days; reapply from about 2026-12-21.
+- 2026-12-07: web **2.7.2**: **Follow MK Apps** row on the landing page with icon buttons for the official MK Apps Instagram, Facebook, Threads and TikTok (the accounts connected in MK Publish).
 - 2026-12-06: Google Play closed test completed; production-access answers and release steps drafted (`docs/store/google-play/production-access.md`).
 - 2026-12-05: App Store asked (Guideline 2.1) for an NFC demo video of 1.1.0 on a physical iPhone; video link added to the review notes, reply sent, resubmitted.
 - 2026-11-26: Worker auto-deploy (PR #2); koussa.net invite (PR #1); SEO (PR #3); landing page shows Android and iPhone downloads, iOS version 2.1.1 to match Android (PR #4); web 2.7.1 (PR #5); 2.7.0 redesigned landing page and styling.
