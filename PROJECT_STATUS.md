@@ -1,6 +1,6 @@
 # MK Cards: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-06._
+_Source of truth for this app's claude.ai chat. As of 2026-12-07._
 
 Digital business cards: register, make a card at `mkcards.pages.dev/username`, share by link or QR, save contacts and send yours back.
 
@@ -23,6 +23,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 ## Recent changes
 
+- 2026-12-07: Google Play: the production access application was rejected ("requires more testing"). Keep the closed test running with 12+ active testers for 14 more days; reapply from about 2026-12-21.
 - 2026-12-07: web **2.7.2**: **Follow MK Apps** row on the landing page with icon buttons for the official MK Apps Instagram, Facebook, Threads and TikTok (the accounts connected in MK Publish).
 - 2026-12-06: Google Play closed test completed; production-access answers and release steps drafted (`docs/store/google-play/production-access.md`).
 - 2026-12-05: App Store asked (Guideline 2.1) for an NFC demo video of 1.1.0 on a physical iPhone; video link added to the review notes, reply sent, resubmitted.
