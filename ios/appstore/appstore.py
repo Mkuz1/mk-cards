@@ -294,6 +294,21 @@ def expire_old():
     return f"kept {kept}; expired {', '.join(done) or 'none'}"
 
 
+@step("Expire chosen TestFlight builds")
+def expire_builds():
+    """Expires only the build numbers listed in EXPIRE_BUILDS (comma-separated), never the one attached to the version."""
+    wanted = set(filter(None, os.environ.get("EXPIRE_BUILDS", "").split(",")))
+    if not wanted:
+        raise RuntimeError("Set EXPIRE_BUILDS to the build numbers to expire.")
+    attached = (call("GET", f"/v1/appStoreVersions/{VID}?include=build")["data"]["relationships"]["build"].get("data") or {}).get("id")
+    done = []
+    for b in call("GET", f"/v1/builds?filter[app]={APP}&limit=50")["data"]:
+        if b["attributes"]["version"] in wanted and b["id"] != attached and not b["attributes"].get("expired"):
+            call("PATCH", f"/v1/builds/{b['id']}", {"data": {"type": "builds", "id": b["id"], "attributes": {"expired": True}}})
+            done.append(b["attributes"]["version"])
+    return f"expired {', '.join(done) or 'none'}"
+
+
 @step("Status")
 def status():
     builds = call("GET", f"/v1/builds?filter[app]={APP}&sort=-uploadedDate&limit=8&include=preReleaseVersion")
@@ -348,8 +363,8 @@ def submit():
 
 
 ONLY = set(filter(None, os.environ.get("ONLY", "").split(",")))
-for fn in (withdraw, content_rights, categories, info_localization, age_rating, version_attributes, texts, screenshots, review_detail, price, availability, attach_build, expire_old, status, submit):
-    if fn.__name__ in ("submit", "status", "withdraw", "expire_old") and fn.__name__ not in ONLY:
+for fn in (withdraw, content_rights, categories, info_localization, age_rating, version_attributes, texts, screenshots, review_detail, price, availability, attach_build, expire_old, expire_builds, status, submit):
+    if fn.__name__ in ("submit", "status", "withdraw", "expire_old", "expire_builds") and fn.__name__ not in ONLY:
         continue  # only when asked for by name
     if not ONLY or fn.__name__ in ONLY:
         fn()

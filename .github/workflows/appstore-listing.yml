@@ -9,6 +9,10 @@ on:
         description: Steps to run (comma-separated, empty for all)
         required: false
         default: ''
+      expire_builds:
+        description: Build numbers for the expire_builds step (comma-separated)
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -34,4 +38,5 @@ jobs:
           REVIEW_PHONE: ${{ secrets.REVIEW_PHONE }}
           REVIEW_EMAIL: ${{ secrets.REVIEW_EMAIL }}
           ONLY: ${{ inputs.only }}
+          EXPIRE_BUILDS: ${{ inputs.expire_builds }}
         run: python ios/appstore/appstore.py
