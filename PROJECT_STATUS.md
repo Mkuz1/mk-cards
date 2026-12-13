@@ -23,6 +23,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 ## Recent changes
 
+- 2026-12-13: New workflow `keep-latest-build.yml`: after each build it deletes older copies of the build files (GitHub Actions artifacts) and keeps only the newest of each, so the account's artifact storage quota doesn't fill up again (it was full on 2026-12-13 and blocked uploads; 803 old artifacts, about 22 GB, were deleted across all repos). Also runs weekly and by hand. GitHub releases are not affected.
 - 2026-12-07: Google Play: the production access application was rejected ("requires more testing"). Keep the closed test running with 12+ active testers for 14 more days; reapply from about 2026-12-21.
 - 2026-12-07: web **2.7.2**: **Follow MK Apps** row on the landing page with icon buttons for the official MK Apps Instagram, Facebook, Threads and TikTok (the accounts connected in MK Publish).
 - 2026-12-06: Google Play closed test completed; production-access answers and release steps drafted (`docs/store/google-play/production-access.md`).
