@@ -1,6 +1,6 @@
 # MK Cards: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-07._
+_Source of truth for this app's claude.ai chat. As of 2026-12-17._
 
 Digital business cards: register, make a card at `mkcards.pages.dev/username`, share by link or QR, save contacts and send yours back.
 
@@ -23,6 +23,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 ## Recent changes
 
+- 2026-12-17: Paid plans proposed (`docs/business/pricing-and-marketing-plan.md`): Free + Pro ($5.99/mo, $47.99/yr) for individuals; Team ($4.50/user/mo yearly) and Business ($7/user/mo yearly) for companies, minimum 5 users; Enterprise custom; NFC cards and event packs as add-ons; competitor comparison, features to add and a 90-day marketing plan. Not built yet: waiting for Mohamad's decisions.
 - 2026-12-13: New workflow `keep-latest-build.yml`: after each build it deletes older copies of the build files (GitHub Actions artifacts) and keeps only the newest of each, so the account's artifact storage quota doesn't fill up again (it was full on 2026-12-13 and blocked uploads; 803 old artifacts, about 22 GB, were deleted across all repos). Also runs weekly and by hand. GitHub releases are not affected.
 - 2026-12-07: Google Play: the production access application was rejected ("requires more testing"). Keep the closed test running with 12+ active testers for 14 more days; reapply from about 2026-12-21.
 - 2026-12-07: web **2.7.2**: **Follow MK Apps** row on the landing page with icon buttons for the official MK Apps Instagram, Facebook, Threads and TikTok (the accounts connected in MK Publish).
@@ -32,6 +33,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 ## Open items
 
+- **Paid plans:** Mohamad to approve prices, currency, Stripe account, store paid-app agreements, NFC printer partner and domain (section 6 of `docs/business/pricing-and-marketing-plan.md`). Then build billing (Stripe + Apple/Google subscriptions) and plan limits, and move Cloudflare to Workers Paid.
 - **Google Play production:** Mohamad to fill the `[fill in]` parts (tester numbers and feedback) and apply in Play Console; after approval, release 2.1.1 (code 11) to production.
 - **App Store:** waiting for Apple's review of 1.1.0.
 - **Requested 2026-11-26, in progress:** make the iPhone/iPad app match the Android app 100% (interface and features), and add in-app update notices on Android and iOS when a new GitHub release is published.
@@ -47,4 +49,4 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 - **Mohamad merges pull requests himself** (Claude Code's auto mode on the Mac blocks `gh pr merge`).
 
 ---
-_Last updated 2026-12-06. Update this file with every change to the app._
+_Last updated 2026-12-17. Update this file with every change to the app._
