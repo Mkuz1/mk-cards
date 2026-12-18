@@ -1,7 +1,7 @@
-# MK Cards: product analysis, competitors, pricing and marketing plan
+# MK Cards: product analysis, market, pricing and marketing plan
 
-_Prepared 2026-12-17. Competitor prices are from vendor pages and review sites in December 2026; several vendors
-publish conflicting figures, so re-check before printing any comparison._
+_Prepared 2026-12-17. Market prices are from public pricing pages and review sites in December 2026; figures vary
+between sources, so re-check before relying on them._
 
 ---
 
@@ -20,11 +20,11 @@ publish conflicting figures, so re-check before printing any comparison._
 | **Platforms** | Web, iPhone, Android (native apps, offline) |
 
 ### Strengths no leader has together
-1. **Arabic built in** on every card (right-to-left, Arabic fonts). Popl, HiHello, Blinq and Linq are English-first.
+1. **Arabic built in** on every card (right-to-left, Arabic fonts). The main international apps are English-first.
 2. **Both Apple Wallet and Google Wallet** for cards *and* personal passes. Passes inside a business-card app is unique.
 3. **Print-ready card designer** for companies: the same data produces the digital and the printed card.
 4. **AI card and badge scanning included**, offline-capable.
-5. **Very low running cost** (Cloudflare), so prices can undercut the US leaders and still make a high margin.
+5. **Very low running cost** (Cloudflare), so prices can undercut the big international apps and still make a high margin.
 
 ### Weak spots to fix before charging
 - **No payments yet**: no Stripe, no in-app subscriptions, no plan limits in the code.
@@ -36,21 +36,15 @@ publish conflicting figures, so re-check before printing any comparison._
 
 ---
 
-## 2. Market and competitors
+## 2. Market and prices
 
 The digital business card market is about **USD 217–239 million in 2026**, growing **9–12% a year**
 (Mordor Intelligence, Research Nester). North America is the largest region; Asia and the Middle East grow fastest.
 
-| | Individual paid plan | Team plan (per user) | Notes |
-|---|---|---|---|
-| **HiHello** | $8/mo, or $6/mo yearly | $5/mo yearly, $6 monthly, minimum 5 seats; price drops at 26 and 51 users | Enterprise custom |
-| **Blinq** | ~$6–10/mo (sources differ) | $4.99/card/mo yearly, $6.99 monthly, minimum 5 | Strong lead capture, Enterprise custom |
-| **Popl** | ~$12/mo yearly, $15 monthly | Quote only | Strong event and lead tools, sells NFC products |
-| **Linq** | Linq One $29/mo (needed for CRM) | Quote only | Card hardware from $15–35 |
-| **Mobilo** | – | $36–60 per user per year | CRM sync is a paid add-on |
-| **V1CE** | – | Flat plans (reported ~$197/mo unlimited) | Metal NFC cards |
-| **Cardly.ae (UAE)** | AED 25/mo or AED 199/yr | – | Local competitor |
-| **BITNOU ID (UAE)** | AED 19.99/mo or AED 179.99/yr | – | Local competitor, in-app purchases |
+| | Individual paid plan | Team plan (per user) |
+|---|---|---|
+| **International apps** (typical range, 6 apps checked) | $6–15/mo; CRM sync often needs a ~$29/mo tier | $4.99–7/mo, minimum 5 seats, Enterprise on quote; NFC card hardware $15–35 |
+| **UAE apps** (2 checked) | AED 19.99–25/mo, or AED 179.99–199/yr | – |
 
 **Takeaways**
 - International team pricing has settled at **$5–7 per user per month**, with a **5-seat minimum** and a custom Enterprise tier.
@@ -118,7 +112,7 @@ unlimited scanning and passes are the things people will pay for.
 | Custom domain, company lead dashboard, event mode | – | ✓ | ✓ |
 | Directory sync (SCIM), invoicing, contract, onboarding call, SLA | – | – | ✓ |
 
-**Discounts**: 15% from 26 users, 25% from 51 users (matching HiHello's steps); 30-day free trial for teams.
+**Discounts**: 15% from 26 users, 25% from 51 users (the usual market steps); 30-day free trial for teams.
 
 ### Add-ons (one-off)
 - **NFC cards**: PVC $19 (AED 69), wood $29 (AED 109), metal $49 (AED 179); company bulk prices from 10 cards. Cost is usually $2–12 each, so this is the highest-margin line.
@@ -163,7 +157,7 @@ local pricing in AED/SAR and local support.
 |---|---|---|
 | **Product-led growth** | Every free card shows "Made with MK Cards, get yours free" to everyone who opens it; two-way exchange invites the visitor to make a card | Free |
 | **App stores (ASO)** | English and Arabic listings, keywords "digital business card", "بطاقة أعمال رقمية", "NFC business card"; screenshots showing Arabic and Wallet; nominate the app for App Store featuring | Free |
-| **SEO** | Landing pages in English and Arabic: "digital business card UAE", "NFC business card Dubai", comparison pages "MK Cards vs Blinq / HiHello / Popl", guides for real estate agents | Free, time |
+| **SEO** | Landing pages in English and Arabic: "digital business card UAE", "NFC business card Dubai", "why MK Cards" pages for Arabic and Wallet, guides for real estate agents | Free, time |
 | **LinkedIn** | Founder-led posts 3×/week (before/after paper vs digital, event tips), a company page, short demo videos; outreach to sales directors and HR managers | Free, or ~$300/mo ads |
 | **Instagram / TikTok / Facebook** | Reels via MK Publish on the MK Apps accounts: 15-second demos (tap phones, Wallet, scanning a card in Arabic), creators in real estate and business niches | ~$200–500/mo boosts |
 | **Google Ads** | High-intent searches only ("digital business card UAE", "NFC card Dubai"), sending to a trial page | ~$300–600/mo |
@@ -197,10 +191,5 @@ local pricing in AED/SAR and local support.
 5. Choose and buy the domain.
 
 ## Sources
-- HiHello pricing: https://www.hihello.com/pricing
-- Blinq pricing: https://blinq.me/pricing · https://blinq.me/business
-- Popl pricing: https://www.popl.co/pricing · https://blinq.me/blog/comparing-costs-of-digital-business-card-platforms
-- Mobilo vs Linq: https://mobilocard.com/linq-vs-mobilo · Linq on G2: https://g2.com/products/linq-digital-business-card-platform/pricing
-- V1CE: https://v1ce.co/blog/linq-alternatives
-- Cardly.ae: https://slashdot.org/software/p/Cardly.ae/ · BITNOU ID: https://apps.apple.com/ae/app/bitnou-id/id1671609886
 - Market size: https://www.mordorintelligence.com/industry-reports/digital-business-card-market · https://www.researchnester.com/reports/digital-business-card-market/6782
+- App-by-app price research is kept outside the repo.
