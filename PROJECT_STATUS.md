@@ -23,6 +23,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 ## Recent changes
 
+- 2026-12-18: **Build files (GitHub Actions artifacts) now expire sooner** so the account's artifact storage stops filling up (it blocked MK Draw and MK Board builds on 18 Dec): 3 days for builds and screenshots, 7 days for store files (Play bundle, Microsoft Store package). Releases are unaffected; download a store file within 7 days of its run. Old artifacts were deleted by hand the same day.
 - 2026-12-18: **Website SEO**: the home page keeps its full title after the app loads (app.js reset it to just "MK Cards", which is what Google saw); card pages still set their own.
 - 2026-12-18: Pricing plan no longer names other business-card apps: the market section shows price ranges only; the app-by-app research is kept outside the repo.
 - 2026-12-18: **Website SEO** (mkcards.pages.dev): fuller default meta description (144 chars; shared cards still get their own from the Worker); sitemap date.

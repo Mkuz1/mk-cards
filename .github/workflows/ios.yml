@@ -48,6 +48,7 @@ jobs:
         with:
           name: MKCards-unsigned-ipa
           path: ios/MKCards-unsigned.ipa
+          retention-days: 3
 
       - name: Publish to the ios-build branch
         run: |
