@@ -24,6 +24,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 ## Recent changes
 
 - 2026-12-18: Pricing plan no longer names other business-card apps: the market section shows price ranges only; the app-by-app research is kept outside the repo.
+- 2026-12-18: **Website SEO** (mkcards.pages.dev): fuller default meta description (144 chars; shared cards still get their own from the Worker); sitemap date.
 - 2026-12-17: Paid plans proposed (`docs/business/pricing-and-marketing-plan.md`): Free + Pro ($5.99/mo, $47.99/yr) for individuals; Team ($4.50/user/mo yearly) and Business ($7/user/mo yearly) for companies, minimum 5 users; Enterprise custom; NFC cards and event packs as add-ons; market prices, features to add and a 90-day marketing plan. Not built yet: waiting for Mohamad's decisions.
 - 2026-12-13: New workflow `keep-latest-build.yml`: after each build it deletes older copies of the build files (GitHub Actions artifacts) and keeps only the newest of each, so the account's artifact storage quota doesn't fill up again (it was full on 2026-12-13 and blocked uploads; 803 old artifacts, about 22 GB, were deleted across all repos). Also runs weekly and by hand. GitHub releases are not affected.
 - 2026-12-07: Google Play: the production access application was rejected ("requires more testing"). Keep the closed test running with 12+ active testers for 14 more days; reapply from about 2026-12-21.
