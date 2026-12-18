@@ -1,0 +1,44 @@
+{
+  "note": "Store listing text refreshed 2026-12-18 (thread \"Refresh all store listings for reach\"). Google Play text is pushed with mk-analyst listing-push/; App Store text goes with the next App Store version.",
+  "googlePlay": {
+    "packageName": "com.mkcards.mk",
+    "listings": {
+      "en-US": {
+        "title": "MK Cards Digital Business Card",
+        "shortDescription": "Create & share your business card by QR, NFC or Wallet. Scan cards you receive.",
+        "fullDescription": "MK Cards is your business card, always with you.\n\nCreate elegant digital business cards for work, clients or events, in English and Arabic. Share them with a QR code, a link, an NFC tag or Google Wallet. The person you meet needs no app: one tap saves your contact to their phone.\n\nSHARE ANYWHERE\n• Show your QR code full screen, ready to scan\n• Add your card to Google Wallet\n• Write your card to NFC stickers, cards and key rings\n• Share your link in WhatsApp, email or any app\n• Works offline: your cards and QR codes are always on your phone\n\nNEVER LOSE A CONTACT\n• Scan paper business cards: the details are read for you\n• Scan event badges with a QR code\n• Visitors can send you their details from your card page\n• Scan offline too: contacts are kept on your phone and uploaded later\n• Save contacts to your phone, export them as a spreadsheet, or send them to Salesforce\n\nLOOK PROFESSIONAL\n• Formal card designs in your colours, with your photo and company logo\n• English and Arabic versions of every card\n• Email signatures with your QR code\n• Video-call backgrounds for Zoom, Teams and Google Meet\n\nKNOW WHAT WORKS\n• See how often each card is viewed and how many people saved your contact\n\nFOR COMPANIES\n• Matching cards for the whole team, imported from a spreadsheet\n• Sign in with Microsoft 365 or Google Workspace\n• Switch cards off and show a message when someone leaves\n• Company-wide Salesforce connection and activity exports\n\nYour data stays yours: no ads, no tracking, and you can delete your account at any time from the app."
+      },
+      "ar": {
+        "title": "MK Cards: بطاقة أعمال رقمية",
+        "shortDescription": "أنشئ بطاقة أعمالك وشاركها برمز QR أو NFC أو المحفظة، وامسح البطاقات التي تصلك",
+        "fullDescription": "MK Cards بطاقة أعمالك، معك دائمًا.\n\nأنشئ بطاقات أعمال رقمية أنيقة للعمل والعملاء والمناسبات، بالعربية والإنجليزية. شاركها برمز QR أو رابط أو شريحة NFC أو المحفظة. لا يحتاج من تقابله إلى أي تطبيق: لمسة واحدة تحفظ بياناتك في هاتفه.\n\nشارك في كل مكان\n• اعرض رمز QR بملء الشاشة، جاهزًا للمسح\n• أضف بطاقتك إلى المحفظة\n• اكتب بطاقتك على ملصقات وبطاقات وميداليات NFC\n• شارك رابطك في واتساب أو البريد أو أي تطبيق\n• يعمل دون اتصال: بطاقاتك ورموزها دائمًا على هاتفك\n\nلا تفقد أي جهة اتصال\n• امسح بطاقات الأعمال الورقية: تُقرأ البيانات تلقائيًا\n• امسح شارات المعارض برمز QR\n• يرسل لك الزوّار بياناتهم من صفحة بطاقتك\n• احفظ جهات الاتصال في هاتفك، أو صدّرها جدولًا، أو أرسلها إلى نظام إدارة العملاء\n\nمظهر احترافي\n• تصاميم رسمية بألوانك، مع صورتك وشعار شركتك\n• نسخة عربية وإنجليزية من كل بطاقة\n• توقيعات بريد إلكتروني برمز QR، وخلفيات لمكالمات الفيديو\n\nاعرف ما ينجح\n• شاهد عدد مرات عرض كل بطاقة وعدد من حفظ بياناتك\n\nللشركات\n• بطاقات موحّدة للفريق كله، مستوردة من جدول\n• الدخول بحساب العمل من Microsoft أو Google\n• أوقف البطاقات واعرض رسالة عند مغادرة أحد الموظفين\n\nبياناتك ملكك: بلا إعلانات، بلا تتبّع، ويمكنك حذف حسابك في أي وقت من التطبيق."
+      },
+      "fr-FR": {
+        "title": "MK Cards : Carte de visite",
+        "shortDescription": "Partagez votre carte de visite par QR, NFC ou Wallet et scannez celles reçues",
+        "fullDescription": "MK Cards, votre carte de visite toujours avec vous.\n\nCréez d'élégantes cartes de visite numériques pour le travail, les clients ou les événements, en français, anglais et arabe. Partagez-les par QR code, lien, puce NFC ou portefeuille. La personne rencontrée n'a besoin d'aucune app : un geste enregistre votre contact sur son téléphone.\n\nPARTAGEZ PARTOUT\n• QR code en plein écran, prêt à scanner\n• Ajoutez votre carte au portefeuille du téléphone\n• Écrivez votre carte sur des autocollants, cartes et porte-clés NFC\n• Partagez votre lien par WhatsApp, e-mail ou toute autre app\n• Fonctionne hors ligne : cartes et QR codes toujours sur votre téléphone\n\nNE PERDEZ PLUS UN CONTACT\n• Scannez les cartes papier : les informations sont lues pour vous\n• Scannez les badges d'événements à QR code\n• Vos visiteurs vous envoient leurs coordonnées depuis votre page\n• Enregistrez les contacts, exportez-les en tableur ou envoyez-les à votre CRM\n\nUNE IMAGE PRO\n• Modèles sobres à vos couleurs, avec photo et logo\n• Versions anglaise et arabe de chaque carte\n• Signatures e-mail avec votre QR code et fonds pour les appels vidéo\n\nSACHEZ CE QUI MARCHE\n• Nombre de vues de chaque carte et de contacts enregistrés\n\nPOUR LES ENTREPRISES\n• Cartes assorties pour toute l'équipe, importées d'un tableur\n• Connexion avec le compte professionnel Microsoft ou Google\n• Désactivez une carte et affichez un message au départ d'un salarié\n\nVos données vous appartiennent : sans pub, sans pistage, et suppression du compte à tout moment depuis l'app."
+      }
+    }
+  },
+  "appStore": {
+    "bundleId": "app.mkcards",
+    "locales": {
+      "en-US": {
+        "subtitle": "Digital business cards & NFC",
+        "keywords": "business card,digital card,vcard,qr code,nfc,contact,networking,wallet,card scanner,crm,lead"
+      },
+      "ar-SA": {
+        "subtitle": "بطاقات أعمال رقمية وNFC",
+        "keywords": "بطاقة اعمال,بطاقة رقمية,كرت شخصي,qr,nfc,جهات اتصال,تواصل,محفظة,ماسح بطاقات,vcard",
+        "name": "MK Cards: بطاقة أعمال رقمية",
+        "description": "MK Cards بطاقة أعمالك، معك دائمًا.\n\nأنشئ بطاقات أعمال رقمية أنيقة للعمل والعملاء والمناسبات، بالعربية والإنجليزية. شاركها برمز QR أو رابط أو شريحة NFC أو المحفظة. لا يحتاج من تقابله إلى أي تطبيق: لمسة واحدة تحفظ بياناتك في هاتفه.\n\nشارك في كل مكان\n• اعرض رمز QR بملء الشاشة، جاهزًا للمسح\n• أضف بطاقتك إلى المحفظة\n• اكتب بطاقتك على ملصقات وبطاقات وميداليات NFC\n• شارك رابطك في واتساب أو البريد أو أي تطبيق\n• يعمل دون اتصال: بطاقاتك ورموزها دائمًا على هاتفك\n\nلا تفقد أي جهة اتصال\n• امسح بطاقات الأعمال الورقية: تُقرأ البيانات تلقائيًا\n• امسح شارات المعارض برمز QR\n• يرسل لك الزوّار بياناتهم من صفحة بطاقتك\n• احفظ جهات الاتصال في هاتفك، أو صدّرها جدولًا، أو أرسلها إلى نظام إدارة العملاء\n\nمظهر احترافي\n• تصاميم رسمية بألوانك، مع صورتك وشعار شركتك\n• نسخة عربية وإنجليزية من كل بطاقة\n• توقيعات بريد إلكتروني برمز QR، وخلفيات لمكالمات الفيديو\n\nاعرف ما ينجح\n• شاهد عدد مرات عرض كل بطاقة وعدد من حفظ بياناتك\n\nللشركات\n• بطاقات موحّدة للفريق كله، مستوردة من جدول\n• الدخول بحساب العمل من Microsoft أو Google\n• أوقف البطاقات واعرض رسالة عند مغادرة أحد الموظفين\n\nبياناتك ملكك: بلا إعلانات، بلا تتبّع، ويمكنك حذف حسابك في أي وقت من التطبيق."
+      },
+      "fr-FR": {
+        "subtitle": "Cartes de visite numériques",
+        "keywords": "carte de visite,carte numérique,vcard,qr code,nfc,contact,réseau,wallet,scanner,crm,prospect",
+        "name": "MK Cards : Carte de visite",
+        "description": "MK Cards, votre carte de visite toujours avec vous.\n\nCréez d'élégantes cartes de visite numériques pour le travail, les clients ou les événements, en français, anglais et arabe. Partagez-les par QR code, lien, puce NFC ou portefeuille. La personne rencontrée n'a besoin d'aucune app : un geste enregistre votre contact sur son téléphone.\n\nPARTAGEZ PARTOUT\n• QR code en plein écran, prêt à scanner\n• Ajoutez votre carte au portefeuille du téléphone\n• Écrivez votre carte sur des autocollants, cartes et porte-clés NFC\n• Partagez votre lien par WhatsApp, e-mail ou toute autre app\n• Fonctionne hors ligne : cartes et QR codes toujours sur votre téléphone\n\nNE PERDEZ PLUS UN CONTACT\n• Scannez les cartes papier : les informations sont lues pour vous\n• Scannez les badges d'événements à QR code\n• Vos visiteurs vous envoient leurs coordonnées depuis votre page\n• Enregistrez les contacts, exportez-les en tableur ou envoyez-les à votre CRM\n\nUNE IMAGE PRO\n• Modèles sobres à vos couleurs, avec photo et logo\n• Versions anglaise et arabe de chaque carte\n• Signatures e-mail avec votre QR code et fonds pour les appels vidéo\n\nSACHEZ CE QUI MARCHE\n• Nombre de vues de chaque carte et de contacts enregistrés\n\nPOUR LES ENTREPRISES\n• Cartes assorties pour toute l'équipe, importées d'un tableur\n• Connexion avec le compte professionnel Microsoft ou Google\n• Désactivez une carte et affichez un message au départ d'un salarié\n\nVos données vous appartiennent : sans pub, sans pistage, et suppression du compte à tout moment depuis l'app."
+      }
+    }
+  }
+}
