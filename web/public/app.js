@@ -3375,7 +3375,7 @@ function render() {
   document.body.classList.remove('card-page');
   document.body.removeAttribute('style');
   document.documentElement.style.background = '';
-  document.title = 'MK Cards';
+  document.title = 'MK Cards — your digital business card';
   let screen = missingScreen('That page does not exist.', 'Page not found');
   let tab = null;
   for (const [pattern, view, tabName, who] of routes) {

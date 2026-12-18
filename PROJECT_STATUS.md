@@ -23,6 +23,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 ## Recent changes
 
+- 2026-12-18: **Website SEO**: the home page keeps its full title after the app loads (app.js reset it to just "MK Cards", which is what Google saw); card pages still set their own.
 - 2026-12-18: Pricing plan no longer names other business-card apps: the market section shows price ranges only; the app-by-app research is kept outside the repo.
 - 2026-12-18: **Website SEO** (mkcards.pages.dev): fuller default meta description (144 chars; shared cards still get their own from the Worker); sitemap date.
 - 2026-12-17: Paid plans proposed (`docs/business/pricing-and-marketing-plan.md`): Free + Pro ($5.99/mo, $47.99/yr) for individuals; Team ($4.50/user/mo yearly) and Business ($7/user/mo yearly) for companies, minimum 5 users; Enterprise custom; NFC cards and event packs as add-ons; market prices, features to add and a 90-day marketing plan. Not built yet: waiting for Mohamad's decisions.
