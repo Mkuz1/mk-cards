@@ -363,8 +363,9 @@ async function register(request, env, url) {
   }
 
   const user = { id: randomId(16), username, email };
-  await env.DB.prepare('INSERT INTO users (id, username, email, pass_hash, created_at) VALUES (?, ?, ?, ?, ?)')
-    .bind(user.id, username, email, await hashPassword(password), Date.now()).run();
+  const added = await env.DB.prepare('INSERT INTO users (id, username, email, pass_hash, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING RETURNING id')
+    .bind(user.id, username, email, await hashPassword(password), Date.now()).first();
+  if (!added) throw new HttpError(409, 'That username or email was just taken. Try another one, or log in.');
   return json({ user: { ...publicUser({ ...user, must_change: 0 }), org: null, hasPassword: true, identities: [] }, cards: [], wallet: walletStatus(env), sso: ssoStatus(env) }, 201, { 'set-cookie': await startSession(env, url, user.id) });
 }
 
@@ -611,8 +612,14 @@ async function createCard(request, env) {
   const now = Date.now();
   const id = randomId(12);
   await keepPhoto(env, user.id, id, card);
-  await env.DB.prepare('INSERT INTO cards (id, user_id, slug, data, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)')
-    .bind(id, user.id, slug, JSON.stringify(card), now, now).run();
+  // Checked again while saving: another card may have been added since the look above (a double tap, two devices).
+  const added = await env.DB.prepare(`INSERT INTO cards (id, user_id, slug, data, created_at, updated_at)
+      SELECT ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM cards WHERE user_id = ?) < ? ON CONFLICT DO NOTHING RETURNING id`)
+    .bind(id, user.id, slug, JSON.stringify(card), now, now, user.id, MAX_CARDS_PER_USER).first();
+  if (!added) {
+    await env.DB.prepare('DELETE FROM media WHERE card_id = ?').bind(id).run();
+    throw new HttpError(409, 'Another card was being added at the same moment. Please try again.');
+  }
   return json({ id, slug, card, views: 0, contacts: 0, saves: 0, active: true, inactiveMessage: '', updatedAt: now, assetsAt: 0 }, 201);
 }
 
@@ -786,16 +793,30 @@ async function createOrg(request, env) {
   return json(await accountState(env, await userById(env, user.id)), 201);
 }
 
+// Changes a company's settings without losing a change saved at the same moment by someone else: the new
+// settings are stored only if nobody saved in between, otherwise the change is applied again to the newer ones.
+// `change` gets the settings to edit in place and may run more than once.
+async function changeOrgData(env, orgId, change, name = null) {
+  for (let i = 0; i < 20; i++) {
+    const { data: before } = await env.DB.prepare('SELECT data FROM orgs WHERE id = ?').bind(orgId).first();
+    const data = JSON.parse(before || '{}');
+    change(data);
+    const saved = await env.DB.prepare('UPDATE orgs SET data = ?, name = COALESCE(?, name) WHERE id = ? AND data = ? RETURNING id')
+      .bind(JSON.stringify(data), name, orgId, before).first();
+    if (saved) return data;
+  }
+  throw new HttpError(409, 'Someone else is changing these settings. Please try again.');
+}
+
 async function updateOrg(request, env) {
   const user = await requireUser(request, env);
   requireAdminRole(user);
   const body = await readJson(request);
   const name = text(body.name, 80);
   if (!name) throw new HttpError(400, 'Enter the company name.');
-  const before = await env.DB.prepare('SELECT data FROM orgs WHERE id = ?').bind(user.org_id).first();
-  const prev = JSON.parse(before.data || '{}');
-  const settings = { ...cleanOrgSettings(body.settings), logo: prev.logo || '', sso: prev.sso || {} };
-  await env.DB.prepare('UPDATE orgs SET name = ?, data = ? WHERE id = ?').bind(name, JSON.stringify(settings), user.org_id).run();
+  // Only the fields on this form change. The logo, company sign-in and printed card design are saved elsewhere.
+  const { logo, ...fields } = cleanOrgSettings(body.settings);
+  await changeOrgData(env, user.org_id, (data) => { Object.assign(data, fields); }, name);
   return json({ ok: true });
 }
 
@@ -804,18 +825,16 @@ async function setOrgLogo(request, env) {
   const user = await requireUser(request, env);
   requireAdminRole(user);
   const body = await readJson(request);
-  const org = await env.DB.prepare('SELECT data FROM orgs WHERE id = ?').bind(user.org_id).first();
-  const settings = JSON.parse(org.data || '{}');
+  let logo = '';
   if (body.logo) {
     const image = parseImage(body.logo, 'logo');
     if (!image) throw new HttpError(400, 'That logo could not be used. Try a PNG or JPEG under 300 KB.');
-    settings.logo = await replaceMedia(env, user.id, `org:${user.org_id}`, 'logo', image);
+    logo = await replaceMedia(env, user.id, `org:${user.org_id}`, 'logo', image);
   } else {
     await env.DB.prepare("DELETE FROM media WHERE card_id = ? AND kind = 'logo'").bind(`org:${user.org_id}`).run();
-    settings.logo = '';
   }
-  await env.DB.prepare('UPDATE orgs SET data = ? WHERE id = ?').bind(JSON.stringify(settings), user.org_id).run();
-  return json({ logo: settings.logo });
+  await changeOrgData(env, user.org_id, (data) => { data.logo = logo; });
+  return json({ logo });
 }
 
 async function orgMembers(env, orgId) {
@@ -1003,17 +1022,17 @@ async function printData(request, env, url) {
 }
 
 async function saveLayout(request, env) {
-  const { user, data, print } = await printAccess(request, env, true);
+  const { user } = await printAccess(request, env, true);
   const body = await readJson(request, 200_000);
   const layout = cleanLayout(body.layout);
-  data.print = { ...print, layout, allowStaff: Boolean(body.allowStaff) };
-  await env.DB.prepare('UPDATE orgs SET data = ? WHERE id = ?').bind(JSON.stringify(data), user.org_id).run();
-  return json({ ok: true, layout, allowStaff: data.print.allowStaff });
+  const allowStaff = Boolean(body.allowStaff);
+  await changeOrgData(env, user.org_id, (data) => { data.print = { ...data.print, layout, allowStaff }; });
+  return json({ ok: true, layout, allowStaff });
 }
 
 /** Artwork (front/back) or a brand font (regular/bold). */
 async function uploadPrintFile(request, env, key) {
-  const { user, data, print } = await printAccess(request, env, true);
+  const { user } = await printAccess(request, env, true);
   const body = await readJson(request, 3_000_000);
   const m = /^data:([a-z+/.-]+);base64,([A-Za-z0-9+/=]+)$/i.exec(String(body.data || ''));
   if (!m) throw new HttpError(400, 'That file could not be read.');
@@ -1037,19 +1056,21 @@ async function uploadPrintFile(request, env, key) {
     env.DB.prepare('INSERT INTO media (id, user_id, card_id, kind, type, data, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
       .bind(randomId(16), user.id, `org:${user.org_id}`, PRINT_FILES[key], type, bytes.buffer, Date.now()),
   ]);
-  data.print = { ...print, files: { ...(print.files || {}), [key]: { name, type, bytes: bytes.length, v: Date.now() } } };
-  await env.DB.prepare('UPDATE orgs SET data = ? WHERE id = ?').bind(JSON.stringify(data), user.org_id).run();
-  return json({ ok: true, files: data.print.files });
+  const file = { name, type, bytes: bytes.length, v: Date.now() };
+  const { print } = await changeOrgData(env, user.org_id, (data) => {
+    data.print = { ...data.print, files: { ...data.print?.files, [key]: file } };
+  });
+  return json({ ok: true, files: print.files });
 }
 
 async function removePrintFile(request, env, key) {
-  const { user, data, print } = await printAccess(request, env, true);
+  const { user } = await printAccess(request, env, true);
   await env.DB.prepare('DELETE FROM media WHERE card_id = ? AND kind = ?').bind(`org:${user.org_id}`, PRINT_FILES[key]).run();
-  const files = { ...(print.files || {}) };
-  delete files[key];
-  data.print = { ...print, files };
-  await env.DB.prepare('UPDATE orgs SET data = ? WHERE id = ?').bind(JSON.stringify(data), user.org_id).run();
-  return json({ ok: true, files });
+  const { print } = await changeOrgData(env, user.org_id, (data) => {
+    data.print = { ...data.print, files: { ...data.print?.files } };
+    delete data.print.files[key];
+  });
+  return json({ ok: true, files: print.files });
 }
 
 async function getPrintFile(request, env, key) {
@@ -1526,12 +1547,11 @@ async function orgSsoSettings(request, env) {
   const user = await requireUser(request, env);
   requireAdminRole(user);
   const body = await readJson(request, 1000);
-  const org = await env.DB.prepare('SELECT data FROM orgs WHERE id = ?').bind(user.org_id).first();
-  const data = JSON.parse(org.data || '{}');
   const claims = await env.DB.prepare('SELECT COUNT(*) AS n FROM org_sso WHERE org_id = ?').bind(user.org_id).first();
   if (body.requireSso && !claims.n) throw new HttpError(400, 'Connect Microsoft or Google first.');
-  data.sso = { autoCreate: Boolean(body.autoCreate), requireSso: Boolean(body.requireSso) };
-  await env.DB.prepare('UPDATE orgs SET data = ? WHERE id = ?').bind(JSON.stringify(data), user.org_id).run();
+  await changeOrgData(env, user.org_id, (data) => {
+    data.sso = { autoCreate: Boolean(body.autoCreate), requireSso: Boolean(body.requireSso) };
+  });
   return json(await orgSso(env, user.org_id));
 }
 
@@ -1541,10 +1561,7 @@ async function orgSsoRemove(request, env, provider) {
   await env.DB.prepare('DELETE FROM org_sso WHERE org_id = ? AND provider = ?').bind(user.org_id, provider).run();
   const left = await env.DB.prepare('SELECT COUNT(*) AS n FROM org_sso WHERE org_id = ?').bind(user.org_id).first();
   if (!left.n) {
-    const org = await env.DB.prepare('SELECT data FROM orgs WHERE id = ?').bind(user.org_id).first();
-    const data = JSON.parse(org.data || '{}');
-    data.sso = { ...(data.sso || {}), requireSso: false };
-    await env.DB.prepare('UPDATE orgs SET data = ? WHERE id = ?').bind(JSON.stringify(data), user.org_id).run();
+    await changeOrgData(env, user.org_id, (data) => { data.sso = { ...data.sso, requireSso: false }; });
   }
   return json(await orgSso(env, user.org_id));
 }
@@ -1949,7 +1966,10 @@ async function savePass(request, env, id) {
     const count = await env.DB.prepare('SELECT COUNT(*) AS n FROM passes WHERE user_id = ?').bind(user.id).first();
     if (count.n >= MAX_PASSES) throw new HttpError(409, `You can have up to ${MAX_PASSES} passes.`);
     id = randomId(12);
-    await env.DB.prepare('INSERT INTO passes (id, user_id, data, created_at, updated_at) VALUES (?, ?, ?, ?, ?)').bind(id, user.id, '{}', now, now).run();
+    const added = await env.DB.prepare(`INSERT INTO passes (id, user_id, data, created_at, updated_at)
+        SELECT ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM passes WHERE user_id = ?) < ? RETURNING id`)
+      .bind(id, user.id, '{}', now, now, user.id, MAX_PASSES).first();
+    if (!added) throw new HttpError(409, `You can have up to ${MAX_PASSES} passes.`);
   }
   // Pictures: a new one arrives as a data: URL, a kept one as its address; anything else removes it.
   for (const [field, kind] of Object.entries(PASS_PICTURES)) {

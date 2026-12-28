@@ -1,6 +1,6 @@
 # MK Cards: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-18._
+_Source of truth for this app's claude.ai chat. As of 2026-12-25._
 
 Digital business cards: register, make a card at `mkcards.pages.dev/username`, share by link or QR, save contacts and send yours back.
 
@@ -23,6 +23,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 ## Recent changes
 
+- 2026-12-25: **Saving at the same moment is safe** (Mohamad asked for the race-condition fixes). Server only, no version bump: saving the company settings no longer deletes the printed card design; settings, logo, print files and company sign-in saved together are all kept; the 10-card and pass limits hold; two sign-ups with one name give a clear message. Test: `web/scripts/test-races.mjs` (local Worker). A design that was already deleted by this bug has to be uploaded again.
 - 2026-12-18: **Store listings refreshed for reach** (Mohamad: every listing should show all features in a catchy way with better store SEO). Google Play: short description typo fixed ("Create &Share"), Arabic and French listings. App Store: keyword "salesforce" replaced by "crm,lead" (Apple refuses other companies' names in keywords), Arabic and French listings ready for the next version. All text in `store/listing-refresh.json`.
 - 2026-12-18: **Build files (GitHub Actions artifacts) now expire sooner** so the account's artifact storage stops filling up (it blocked MK Draw and MK Board builds on 18 Dec): 3 days for builds and screenshots, 7 days for store files (Play bundle, Microsoft Store package). Releases are unaffected; download a store file within 7 days of its run. Old artifacts were deleted by hand the same day.
 - 2026-12-18: **Website SEO**: the home page keeps its full title after the app loads (app.js reset it to just "MK Cards", which is what Google saw); card pages still set their own.
