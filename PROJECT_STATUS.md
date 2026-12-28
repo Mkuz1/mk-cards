@@ -1,6 +1,6 @@
 # MK Cards: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-25._
+_Source of truth for this app's claude.ai chat. As of 2026-12-28._
 
 Digital business cards: register, make a card at `mkcards.pages.dev/username`, share by link or QR, save contacts and send yours back.
 
@@ -14,7 +14,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 | Website / app | **https://mkcards.pages.dev** (Pages proxy) in front of Worker `mkcards` (https://mkcards.mk-uz02.workers.dev); data in a Durable Object |
 | Deploy | `worker.yml` auto-deploys `web/` on push to main (Workers token, set 2026-11-26) |
 | App Store | iPhone **1.1.0 (build 107)** waiting for review (resubmitted 2026-12-05 with the NFC demo video in the review notes; the 2.1.1 version number applies to the next build) |
-| Google Play | Closed testing done (bundle **2.1.1**, code 11). Production access: answers drafted in `docs/store/google-play/production-access.md`, to be submitted by Mohamad in Play Console |
+| Google Play | Closed testing done (bundle **2.1.1**, code 11). **Production access applied again 2026-12-28** (refused 2026-12-07); Google usually answers within 7 days |
 
 ## Rules specific to this app
 
@@ -23,6 +23,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 ## Recent changes
 
+- 2026-12-28: Google Play: applied again for production access after 14 more days of closed testing (Mohamad asked). Google emails the account owner. If refused, publish a new test version and get testers active before the next try: Play showed only 4 active devices in 28 days.
 - 2026-12-25: **Saving at the same moment is safe** (Mohamad asked for the race-condition fixes). Server only, no version bump: saving the company settings no longer deletes the printed card design; settings, logo, print files and company sign-in saved together are all kept; the 10-card and pass limits hold; two sign-ups with one name give a clear message. Test: `web/scripts/test-races.mjs` (local Worker). A design that was already deleted by this bug has to be uploaded again.
 - 2026-12-18: **Store listings refreshed for reach** (Mohamad: every listing should show all features in a catchy way with better store SEO). Google Play: short description typo fixed ("Create &Share"), Arabic and French listings. App Store: keyword "salesforce" replaced by "crm,lead" (Apple refuses other companies' names in keywords), Arabic and French listings ready for the next version. All text in `store/listing-refresh.json`.
 - 2026-12-18: **Build files (GitHub Actions artifacts) now expire sooner** so the account's artifact storage stops filling up (it blocked MK Draw and MK Board builds on 18 Dec): 3 days for builds and screenshots, 7 days for store files (Play bundle, Microsoft Store package). Releases are unaffected; download a store file within 7 days of its run. Old artifacts were deleted by hand the same day.
@@ -40,7 +41,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 ## Open items
 
 - **Paid plans:** Mohamad to approve prices, currency, Stripe account, store paid-app agreements, NFC printer partner and domain (section 6 of `docs/business/pricing-and-marketing-plan.md`). Then build billing (Stripe + Apple/Google subscriptions) and plan limits, and move Cloudflare to Workers Paid.
-- **Google Play production:** Mohamad to fill the `[fill in]` parts (tester numbers and feedback) and apply in Play Console; after approval, release 2.1.1 (code 11) to production.
+- **Google Play production:** waiting for Google's answer to the 2026-12-28 application; after approval, release 2.1.1 (code 11) to production with Mohamad's OK.
 - **App Store:** waiting for Apple's review of 1.1.0.
 - **Requested 2026-11-26, in progress:** make the iPhone/iPad app match the Android app 100% (interface and features), and add in-app update notices on Android and iOS when a new GitHub release is published.
 
