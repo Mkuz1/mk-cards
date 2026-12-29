@@ -75,6 +75,7 @@ fun ScanScreen(state: AppState, activity: MainActivity) {
     var draft by remember { mutableStateOf<Draft?>(null) }
     var reading by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf<String?>(null) }
+    var refused by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
 
     val docLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
@@ -124,10 +125,15 @@ fun ScanScreen(state: AppState, activity: MainActivity) {
         }
     }
     draft?.let { d ->
-        ReviewDialog(d, onClose = { draft = null }) { final ->
+        ReviewDialog(d, error = refused, onClose = { draft = null; refused = null }) { final ->
+            refused = null
             scope.launch {
-                val online = state.saveContact(final)
-                saved = if (online) "${final.name} saved to your contacts" else "${final.name} saved on your phone; it uploads when you're back online"
+                when (state.saveContact(final)) {
+                    SaveResult.Saved -> saved = "${final.name} saved to your contacts"
+                    SaveResult.Waiting -> saved = "${final.name} saved on your phone; it uploads when you're back online"
+                    // Keep the details on screen, with the reason, so they can be corrected and saved again.
+                    SaveResult.Refused -> { refused = state.message; state.message = null; return@launch }
+                }
                 draft = null
             }
         }
@@ -196,7 +202,7 @@ private fun scale(b: Bitmap, max: Int): Bitmap {
 }
 
 @Composable
-fun ReviewDialog(start: Draft, onClose: () -> Unit, onSave: (Draft) -> Unit) {
+fun ReviewDialog(start: Draft, error: String? = null, onClose: () -> Unit, onSave: (Draft) -> Unit) {
     var d by remember { mutableStateOf(start.copy()) }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(Modifier.fillMaxSize().background(MK.page)) {
@@ -207,6 +213,7 @@ fun ReviewDialog(start: Draft, onClose: () -> Unit, onSave: (Draft) -> Unit) {
                 TextButton(onClick = { onSave(d) }, enabled = d.name.isNotBlank()) { Text("Save", fontWeight = FontWeight.Bold) }
             }
             Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                error?.let { Text(it, color = Color(0xFFC2334C), fontSize = 14.sp) }
                 if (d.source != "manual") Text("Correct anything that was misread before saving.", color = MK.muted, fontSize = 13.sp)
                 @Composable
                 fun field(label: String, value: String, set: (String) -> Unit) =

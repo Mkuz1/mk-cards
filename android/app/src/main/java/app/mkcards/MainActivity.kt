@@ -7,6 +7,7 @@ import android.nfc.NdefMessage
 import android.nfc.NdefRecord
 import android.nfc.NfcAdapter
 import android.nfc.tech.Ndef
+import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -38,14 +39,13 @@ class MainActivity : ComponentActivity() {
     private lateinit var updateManager: AppUpdateManager
     var nfcWaiting by mutableStateOf(false)
         private set
+    /** A downloaded update waits for the person's yes: finishing it restarts the app. */
+    var updateReady by mutableStateOf(false)
     private var lastRefresh = 0L
 
     private val updateFlow = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {}
     private val installListener = InstallStateUpdatedListener { s ->
-        if (s.installStatus() == InstallStatus.DOWNLOADED) {
-            state.message = "An update is ready. Restart MK Cards to finish."
-            updateManager.completeUpdate()
-        }
+        if (s.installStatus() == InstallStatus.DOWNLOADED) updateReady = true
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,7 +57,9 @@ class MainActivity : ComponentActivity() {
         setContent { MKTheme { AppRoot(state, this) } }
         updateManager = AppUpdateManagerFactory.create(this)
         updateManager.registerListener(installListener)
-        handle(intent)
+        // Only a fresh start opens the link: not when Android rebuilds the screen, nor when reopened from recent apps.
+        val reopened = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+        if (savedInstanceState == null && !reopened) handle(intent)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -104,7 +106,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
         } else if (data.scheme == "https" && data.host == BuildConfig.SITE_HOST) {
-            WebActivity.open(this, "MK Cards", data.path ?: "/")
+            WebActivity.open(this, "MK Cards", (data.encodedPath ?: "/") + (data.encodedQuery?.let { "?$it" } ?: ""))
         }
     }
 
@@ -119,6 +121,15 @@ class MainActivity : ComponentActivity() {
             startActivity(Intent(Intent.ACTION_VIEW, uri))
         } catch (_: ActivityNotFoundException) {
             Toast.makeText(this, R.string.no_app_for_link, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    /** Opens the person's own email app with a message to MK Apps; nothing is sent until they press send. */
+    fun sendFeedback() {
+        try {
+            startActivity(feedbackEmail())
+        } catch (_: ActivityNotFoundException) {
+            state.message = "No email app is set up. Please write to $FEEDBACK_EMAIL."
         }
     }
 
@@ -172,6 +183,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    fun finishUpdate() { updateManager.completeUpdate() }
+
     /** Gets the Google Wallet address for a card and opens it. */
     fun addToGoogleWallet(cardId: String) = openGoogleWallet("/api/cards/$cardId/wallet/google", "card")
 
@@ -190,4 +203,12 @@ class MainActivity : ComponentActivity() {
 
     @Suppress("unused")
     private fun json(vararg pairs: Pair<String, Any>) = JSONObject().apply { pairs.forEach { put(it.first, it.second) } }
+}
+
+const val FEEDBACK_EMAIL = "mkoussa1989@gmail.com"
+
+/** The version and device lines help us find a problem; the person sees them and can delete them. */
+fun feedbackEmail(): Intent {
+    val body = "\n\n\n---\nMK Cards ${BuildConfig.VERSION_NAME}\nAndroid ${Build.VERSION.RELEASE}\n${Build.MANUFACTURER} ${Build.MODEL}"
+    return Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$FEEDBACK_EMAIL?subject=${Uri.encode("MK Cards feedback")}&body=${Uri.encode(body)}"))
 }

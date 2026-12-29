@@ -1,6 +1,6 @@
 # MK Cards: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-28._
+_Source of truth for this app's claude.ai chat. As of 2026-12-29._
 
 Digital business cards: register, make a card at `mkcards.pages.dev/username`, share by link or QR, save contacts and send yours back.
 
@@ -8,13 +8,13 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 | | |
 |---|---|
-| Versions | Web app **2.7.2**; Android **2.1.1**; iPhone **2.1.1** |
+| Versions | Web app **2.7.2**; Android **2.1.1** (2.1.2, code 12, prepared, not uploaded); iPhone **2.1.1** |
 | Platforms | Web, Android (`com.mkcards.mk`), iPhone (`app.mkcards`) |
 | Downloads | GitHub release **v2.1.1** in this repo (2026-11-26): `MK-Cards-2.1.1-android.apk` (signed with `~/keys/mk-cards-play-upload.jks`, not the older MKCARDS key) and unsigned `MK-Cards-2.1.1-iphone.ipa` |
 | Website / app | **https://mkcards.pages.dev** (Pages proxy) in front of Worker `mkcards` (https://mkcards.mk-uz02.workers.dev); data in a Durable Object |
 | Deploy | `worker.yml` auto-deploys `web/` on push to main (Workers token, set 2026-11-26) |
 | App Store | iPhone **1.1.0 (build 107)** waiting for review (resubmitted 2026-12-05 with the NFC demo video in the review notes; the 2.1.1 version number applies to the next build) |
-| Google Play | Closed testing done (bundle **2.1.1**, code 11). **Production access applied again 2026-12-28** (refused 2026-12-07); Google usually answers within 7 days |
+| Google Play | Closed testing done (bundle **2.1.1**, code 11). **Production access refused again 2026-12-29** ("requires more testing"; first refusal 2026-12-07) |
 
 ## Rules specific to this app
 
@@ -23,6 +23,8 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 ## Recent changes
 
+- 2026-12-29: **Android 2.1.2 (code 12) prepared for the closed test, not uploaded.** New "Send feedback" (Account and welcome screen; opens the person's email app). Fixes found by code review, not by testers: the app could crash when the server refused a scanned or typed contact (it now shows the reason and keeps the form); contacts saved offline could be uploaded twice; the offline copy could be damaged if the app closed while saving; links lost their query part; an old sign-in link could run again when the screen was rebuilt; logging out now warns about contacts not uploaded; a waiting contact can be deleted; updates ask before restarting. Tests: `OfflineContactsTest`. Release notes: `docs/store/google-play/release-notes-2.1.2.md`.
+- 2026-12-29: Google Play refused production access again. Play Console holds no tester feedback, and the test build had not changed since 19 Nov.
 - 2026-12-28: Google Play: applied again for production access after 14 more days of closed testing (Mohamad asked). Google emails the account owner. If refused, publish a new test version and get testers active before the next try: Play showed only 4 active devices in 28 days.
 - 2026-12-25: **Saving at the same moment is safe** (Mohamad asked for the race-condition fixes). Server only, no version bump: saving the company settings no longer deletes the printed card design; settings, logo, print files and company sign-in saved together are all kept; the 10-card and pass limits hold; two sign-ups with one name give a clear message. Test: `web/scripts/test-races.mjs` (local Worker). A design that was already deleted by this bug has to be uploaded again.
 - 2026-12-18: **Store listings refreshed for reach** (Mohamad: every listing should show all features in a catchy way with better store SEO). Google Play: short description typo fixed ("Create &Share"), Arabic and French listings. App Store: keyword "salesforce" replaced by "crm,lead" (Apple refuses other companies' names in keywords), Arabic and French listings ready for the next version. All text in `store/listing-refresh.json`.
@@ -41,7 +43,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 ## Open items
 
 - **Paid plans:** Mohamad to approve prices, currency, Stripe account, store paid-app agreements, NFC printer partner and domain (section 6 of `docs/business/pricing-and-marketing-plan.md`). Then build billing (Stripe + Apple/Google subscriptions) and plan limits, and move Cloudflare to Workers Paid.
-- **Google Play production:** waiting for Google's answer to the 2026-12-28 application; after approval, release 2.1.1 (code 11) to production with Mohamad's OK.
+- **Google Play production:** sign 2.1.2 (code 12) with the upload key on the Mac and publish it to the closed test (needs Mohamad's OK). Keep 12+ testers opted in and really using it for 14 days, collect their feedback, then reapply, about 2027-01-13 at the earliest.
 - **App Store:** waiting for Apple's review of 1.1.0.
 - **Requested 2026-11-26, in progress:** make the iPhone/iPad app match the Android app 100% (interface and features), and add in-app update notices on Android and iOS when a new GitHub release is published.
 

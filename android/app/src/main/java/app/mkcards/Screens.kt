@@ -76,6 +76,13 @@ fun AppRoot(state: AppState, activity: MainActivity) {
         Phase.SignedOut -> WelcomeScreen(state, activity)
         Phase.SignedIn -> MainTabs(state, activity)
     }
+    if (activity.updateReady) AlertDialog(
+        onDismissRequest = { activity.updateReady = false },
+        title = { Text("Update ready") },
+        text = { Text("The new version of MK Cards has been downloaded. The app restarts to finish.") },
+        confirmButton = { TextButton(onClick = { activity.updateReady = false; activity.finishUpdate() }) { Text("Restart now") } },
+        dismissButton = { TextButton(onClick = { activity.updateReady = false }) { Text("Later") } },
+    )
 }
 
 // ---------- welcome and sign-in ----------
@@ -101,6 +108,9 @@ fun WelcomeScreen(state: AppState, activity: MainActivity) {
                     MKButton("Log in with username") { dialog = "login" }
                     TextButton(onClick = { dialog = "register" }, modifier = Modifier.fillMaxWidth()) {
                         Text("New here? ", color = Color.White.copy(alpha = 0.7f)); Text("Create an account", color = MK.softGold, fontWeight = FontWeight.Bold)
+                    }
+                    TextButton(onClick = { activity.sendFeedback() }, modifier = Modifier.fillMaxWidth()) {
+                        Text("Send feedback", color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp)
                     }
                     TextButton(onClick = { activity.open(android.net.Uri.parse("${Api.site}/privacy")) }, modifier = Modifier.fillMaxWidth()) {
                         Text("Privacy", color = Color.White.copy(alpha = 0.55f), fontSize = 13.sp)

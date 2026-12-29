@@ -191,7 +191,7 @@ private fun ContactDetail(state: AppState, activity: MainActivity, c: Contact, c
                     scope.launch { if (state.change("/api/contacts/${c.id}/crm") != null) { sent = true; state.message = "Sent to Salesforce" } }
                 }
             }
-            if (!c.waiting) TextButton(onClick = { confirmDelete = true }) { Text("Delete contact", color = Color(0xFFC2334C)) }
+            TextButton(onClick = { confirmDelete = true }) { Text("Delete contact", color = Color(0xFFC2334C)) }
         }
     }
     if (confirmDelete) AlertDialog(
@@ -200,7 +200,10 @@ private fun ContactDetail(state: AppState, activity: MainActivity, c: Contact, c
         confirmButton = {
             TextButton(onClick = {
                 confirmDelete = false
-                scope.launch { if (state.change("/api/contacts/${c.id}", "DELETE") != null) { state.loadContacts(); close() } }
+                scope.launch {
+                    if (c.waiting) { state.deleteWaiting(c); close() }
+                    else if (state.change("/api/contacts/${c.id}", "DELETE") != null) { state.loadContacts(); close() }
+                }
             }) { Text("Delete", color = Color(0xFFC2334C)) }
         },
         dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancel") } },
