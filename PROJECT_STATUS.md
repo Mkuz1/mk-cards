@@ -1,6 +1,6 @@
 # MK Cards: project status
 
-_Source of truth for this app's claude.ai chat. As of 2026-12-29._
+_Source of truth for this app's claude.ai chat. As of 2026-12-30._
 
 Digital business cards: register, make a card at `mkcards.pages.dev/username`, share by link or QR, save contacts and send yours back.
 
@@ -8,7 +8,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 | | |
 |---|---|
-| Versions | Web app **2.7.2**; Android **2.1.1** (2.1.2, code 12, prepared, not uploaded); iPhone **2.1.1** |
+| Versions | Web app **2.7.2**; Android **2.1.1** (2.1.2, code 12, signed, not uploaded: waits for the Play key reset on 2027-01-01); iPhone **2.1.1** |
 | Platforms | Web, Android (`com.mkcards.mk`), iPhone (`app.mkcards`) |
 | Downloads | GitHub release **v2.1.1** in this repo (2026-11-26): `MK-Cards-2.1.1-android.apk` (signed with `~/keys/mk-cards-play-upload.jks`, not the older MKCARDS key) and unsigned `MK-Cards-2.1.1-iphone.ipa` |
 | Website / app | **https://mkcards.pages.dev** (Pages proxy) in front of Worker `mkcards` (https://mkcards.mk-uz02.workers.dev); data in a Durable Object |
@@ -23,6 +23,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 
 ## Recent changes
 
+- 2026-12-30: **Google Play upload key reset requested** (Mohamad's choice): the key Play expected could not be found, so Play will accept `~/keys/mk-cards-play-upload.jks` from **2027-01-01, 09:18 Dubai**. 2.1.2 (code 12) is already signed with it. Mohamad approved uploading it to the closed test only, not production.
 - 2026-12-29: **Android 2.1.2 (code 12) prepared for the closed test, not uploaded.** New "Send feedback" (Account and welcome screen; opens the person's email app). Fixes found by code review, not by testers: the app could crash when the server refused a scanned or typed contact (it now shows the reason and keeps the form); contacts saved offline could be uploaded twice; the offline copy could be damaged if the app closed while saving; links lost their query part; an old sign-in link could run again when the screen was rebuilt; logging out now warns about contacts not uploaded; a waiting contact can be deleted; updates ask before restarting. Tests: `OfflineContactsTest`. Release notes: `docs/store/google-play/release-notes-2.1.2.md`.
 - 2026-12-29: Google Play refused production access again. Play Console holds no tester feedback, and the test build had not changed since 19 Nov.
 - 2026-12-29: App Review (24 Dec, Guideline 2.1) asked for the NFC feature filmed with the iPhone and the tag in frame, not a screen recording. Mohamad filmed it; link put in the review notes (section 1) and 1.1.0 (107) resubmitted. Video: https://photos.icloud.com/shared/album/034vi1Iz6GX4cZHZ7a7_MeN-w. Apple needs an updated video with every iOS submission that keeps NFC.
@@ -44,7 +45,7 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 ## Open items
 
 - **Paid plans:** Mohamad to approve prices, currency, Stripe account, store paid-app agreements, NFC printer partner and domain (section 6 of `docs/business/pricing-and-marketing-plan.md`). Then build billing (Stripe + Apple/Google subscriptions) and plan limits, and move Cloudflare to Workers Paid.
-- **Google Play production:** sign 2.1.2 (code 12) with the upload key on the Mac and publish it to the closed test (needs Mohamad's OK). Keep 12+ testers opted in and really using it for 14 days, collect their feedback, then reapply, about 2027-01-13 at the earliest.
+- **Google Play production:** after the key reset (2027-01-01, 09:18 Dubai), upload the signed 2.1.2 (code 12) to the closed test. Then keep 12+ testers opted in and really using it for 14 days, collect their feedback, then reapply, about two weeks after testers get 2.1.2.
 - **App Store:** waiting for Apple's review of 1.1.0.
 - **Requested 2026-11-26, in progress:** make the iPhone/iPad app match the Android app 100% (interface and features), and add in-app update notices on Android and iOS when a new GitHub release is published.
 
@@ -59,4 +60,4 @@ Digital business cards: register, make a card at `mkcards.pages.dev/username`, s
 - **Mohamad merges pull requests himself** (Claude Code's auto mode on the Mac blocks `gh pr merge`).
 
 ---
-_Last updated 2026-12-17. Update this file with every change to the app._
+_Last updated 2026-12-30. Update this file with every change to the app._
