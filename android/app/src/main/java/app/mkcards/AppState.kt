@@ -5,11 +5,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
 enum class Phase { Loading, SignedOut, SignedIn }
+enum class SaveResult { Saved, Waiting, Refused }
 enum class Tab { Cards, Share, Passes, Scan, Contacts, Account }
 
 /**
@@ -80,41 +82,54 @@ class AppState(context: Context) {
         }
     }
 
-    /** Sends contacts that were saved while offline. */
+    /** Only one upload of waiting contacts runs at a time, so nobody is sent twice. */
+    private val uploading = Mutex()
+
+    /** Sends contacts that were saved while offline. Each one leaves the phone only after the server has it. */
     suspend fun flushPending() = withContext(Dispatchers.IO) {
-        val pending = store.pending()
-        if (pending.length() == 0) return@withContext
-        val left = JSONArray()
+        if (!uploading.tryLock()) return@withContext
         var sent = 0
-        for (i in 0 until pending.length()) {
-            val item = pending.getJSONObject(i)
-            try {
-                Api.call("/api/contacts", "POST", JSONObject(item.toString()).apply { remove("localId"); remove("createdAt") })
+        try {
+            val pending = store.pending()
+            for (i in 0 until pending.length()) {
+                val item = pending.getJSONObject(i)
+                try {
+                    Api.call("/api/contacts", "POST", JSONObject(item.toString()).apply { remove("localId"); remove("createdAt") })
+                } catch (e: Api.Offline) {
+                    break
+                } catch (e: Api.Failed) {
+                    // The server refused it: keep it on the phone so nothing is lost silently.
+                    continue
+                }
+                store.removePending(item.optLong("localId"))
                 sent++
-            } catch (e: Api.Offline) {
-                left.put(item)
-            } catch (e: Exception) {
-                // The server refused it (for example a missing name): keep it so nothing is lost silently.
-                left.put(item)
             }
+        } finally {
+            uploading.unlock()
         }
-        store.setPending(left)
         if (sent > 0) withContext(Dispatchers.Main) { message = "$sent contact${if (sent == 1) "" else "s"} saved while offline uploaded." }
     }
 
-    /** Saves a contact; when offline it is kept on the phone and sent later. Returns true when it reached the server. */
-    suspend fun saveContact(draft: Draft): Boolean = withContext(Dispatchers.IO) {
+    /** Saves a contact; when offline it is kept on the phone and sent later. A refusal is shown as a message. */
+    suspend fun saveContact(draft: Draft): SaveResult = withContext(Dispatchers.IO) {
         try {
             Api.call("/api/contacts", "POST", draft.toJson())
             loadContacts()
-            true
+            SaveResult.Saved
         } catch (e: Api.Offline) {
-            val pending = store.pending()
-            pending.put(draft.toJson().put("localId", System.currentTimeMillis()).put("createdAt", System.currentTimeMillis()))
-            store.setPending(pending)
+            store.addPending(draft.toJson().put("createdAt", System.currentTimeMillis()))
             withContext(Dispatchers.Main) { contacts = savedContacts(); offline = true }
-            false
+            SaveResult.Waiting
+        } catch (e: Api.Failed) {
+            withContext(Dispatchers.Main) { message = e.message }
+            SaveResult.Refused
         }
+    }
+
+    /** Removes a contact that is still waiting on the phone. */
+    suspend fun deleteWaiting(contact: Contact) = withContext(Dispatchers.IO) {
+        store.removePending(-contact.id)
+        withContext(Dispatchers.Main) { contacts = savedContacts() }
     }
 
     suspend fun stats(cardId: String): Stats? = withContext(Dispatchers.IO) {

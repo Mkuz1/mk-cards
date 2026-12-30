@@ -5,6 +5,10 @@ Paste the answers below. Replace every `[fill in]` with what really happened in 
 reviews these by hand and rejects vague or inaccurate answers. Each text answer needs at least a few
 sentences (Google asks for detail).
 
+> **Before the next application (added 2026-12-29):** Play Console holds no tester feedback, so do not claim any
+> "Play testing feedback". Write only what testers really said, how it reached us, and which version changed because
+> of it. The 2.1.2 fixes came from our own code review, so describe them that way.
+
 ---
 
 ## Part 1: About your closed test

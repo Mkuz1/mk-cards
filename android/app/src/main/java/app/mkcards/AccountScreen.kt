@@ -84,6 +84,7 @@ fun AccountScreen(state: AppState, activity: MainActivity) {
             }
             Section("Support") {
                 ActionRow("Help and support") { activity.open(Uri.parse("${Api.site}/support")) }
+                ActionRow("Send feedback", detail = "Tell us what works and what doesn't") { activity.sendFeedback() }
                 ActionRow("Privacy policy") { activity.open(Uri.parse("${Api.site}/privacy")) }
                 ActionRow("Version", detail = BuildConfig.VERSION_NAME) {}
             }
@@ -98,6 +99,9 @@ fun AccountScreen(state: AppState, activity: MainActivity) {
         "password" -> PasswordDialog(state, user.hasPassword) { dialog = null }
         "delete" -> DeleteDialog(state, user) { dialog = null }
         "logout" -> AlertDialog(onDismissRequest = { dialog = null }, title = { Text("Log out of MK Cards?") },
+            text = state.pendingCount.takeIf { it > 0 }?.let { n -> {
+                Text("$n contact${if (n == 1) " has" else "s have"} not been uploaded yet and will be removed from this phone. To keep ${if (n == 1) "it" else "them"}, go online first and wait for the upload.")
+            } },
             confirmButton = { TextButton(onClick = { dialog = null; scope.launch { state.signOut() } }) { Text("Log out", color = Color(0xFFC2334C)) } },
             dismissButton = { TextButton(onClick = { dialog = null }) { Text("Cancel") } })
     }

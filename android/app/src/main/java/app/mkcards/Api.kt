@@ -1,6 +1,7 @@
 package app.mkcards
 
 import android.content.Context
+import android.util.AtomicFile
 import android.webkit.CookieManager
 import org.json.JSONArray
 import org.json.JSONObject
@@ -79,12 +80,47 @@ object Api {
 class LocalStore(context: Context) {
     private val dir = File(context.filesDir, "offline").apply { mkdirs() }
 
-    fun save(name: String, value: String) = File(dir, "$name.json").writeText(value)
-    fun load(name: String): String? = File(dir, "$name.json").takeIf { it.exists() }?.readText()
+    /** Writes to a second file first, so closing the app half-way never leaves a broken list behind. */
+    @Synchronized
+    fun save(name: String, value: String) {
+        val file = AtomicFile(File(dir, "$name.json"))
+        val out = file.startWrite()
+        try {
+            out.write(value.toByteArray())
+            file.finishWrite(out)
+        } catch (e: IOException) {
+            file.failWrite(out)
+            throw e
+        }
+    }
+
+    @Synchronized
+    fun load(name: String): String? = try {
+        AtomicFile(File(dir, "$name.json")).readFully().toString(Charsets.UTF_8)
+    } catch (_: IOException) {
+        null
+    }
 
     fun pending(): JSONArray = load("pending")?.let { runCatching { JSONArray(it) }.getOrNull() } ?: JSONArray()
-    fun setPending(list: JSONArray) = save("pending", list.toString())
 
+    /** Adds a contact to the waiting list, with a number of its own. */
+    @Synchronized
+    fun addPending(item: JSONObject) {
+        val list = pending()
+        val last = (0 until list.length()).maxOfOrNull { list.getJSONObject(it).optLong("localId") } ?: 0
+        list.put(item.put("localId", maxOf(System.currentTimeMillis(), last + 1)))
+        save("pending", list.toString())
+    }
+
+    @Synchronized
+    fun removePending(localId: Long) {
+        val list = pending()
+        val left = JSONArray()
+        for (i in 0 until list.length()) list.getJSONObject(i).let { if (it.optLong("localId") != localId) left.put(it) }
+        save("pending", left.toString())
+    }
+
+    @Synchronized
     fun clear() {
         dir.listFiles()?.forEach { it.delete() }
     }
